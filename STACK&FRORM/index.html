@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stack&form — Custom Websites &amp; 3D Prints · Ontario, Canada</title>
+<meta name="description" content="Stack&form inc — custom websites and multi-color 3D-printed products, built in Ontario, Canada. Premium design, fast delivery.">
+<meta name="theme-color" content="#040810">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #040810; --bg-2: #0a1018; --bg-3: #0d1422;
+  --accent: #00f0ff; --accent-2: #7a00ff;
+  --text: #e0e4e8; --muted: #6e7a88;
+  --line: rgba(110, 122, 136, 0.18);
+  --line-bright: rgba(0, 240, 255, 0.25);
+  --card: rgba(255, 255, 255, 0.025);
+  --glow: 0 0 40px rgba(0, 240, 255, 0.35);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg); color: var(--text);
+  font-weight: 300; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1;
+  background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 30%), rgba(0, 240, 255, 0.06), transparent 60%);
+}
+body::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 2; opacity: 0.4;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.04 0'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>");
+}
+a { color: var(--accent); text-decoration: none; }
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.1rem 2rem;
+  background: rgba(4, 8, 16, 0.55);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border-bottom: 1px solid var(--line);
+  transition: padding 0.3s, background 0.3s;
+}
+nav.scrolled { padding: 0.7rem 2rem; background: rgba(4, 8, 16, 0.85); }
+nav .brand-mini { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; letter-spacing: 0.32em; font-weight: 400; text-transform: uppercase; }
+nav .brand-mini svg { width: 22px; height: 22px; }
+nav ul { display: flex; gap: 2rem; list-style: none; align-items: center; }
+nav ul a { color: var(--muted); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; transition: color 0.2s; }
+nav ul a:hover { color: var(--text); }
+nav .nav-cta { color: var(--accent); border: 1px solid var(--accent); padding: 0.5rem 1.1rem; font-size: 0.7rem; letter-spacing: 0.22em; transition: all 0.25s ease; }
+nav .nav-cta:hover { background: var(--accent); color: var(--bg); box-shadow: var(--glow); }
+@media (max-width: 720px) { nav ul li:not(:last-child) { display: none; } nav { padding: 0.85rem 1.1rem; } }
+section { padding: 7rem 2rem; max-width: 1200px; margin: 0 auto; position: relative; z-index: 3; }
+@media (max-width: 720px) { section { padding: 5rem 1.25rem; } }
+.eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--accent); font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase; margin-bottom: 1.25rem; font-weight: 400; }
+.eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
+h2 { font-size: clamp(1.85rem, 4.5vw, 2.85rem); font-weight: 200; letter-spacing: 0.02em; margin-bottom: 1rem; line-height: 1.15; }
+h2 .accent { color: var(--accent); font-weight: 300; }
+.section-sub { color: var(--muted); font-size: 1rem; max-width: 580px; margin-bottom: 3.5rem; }
+.hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 7rem 2rem 5rem; max-width: none; position: relative; overflow: hidden; z-index: 3; }
+.hero-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.hero-bg video { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); min-width: 100%; min-height: 100%; width: auto; height: auto; object-fit: cover; opacity: 0.35; filter: hue-rotate(170deg) saturate(1.3) contrast(1.1); }
+.hero-bg .scene { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0, 240, 255, 0.12), transparent 60%), radial-gradient(ellipse 60% 40% at 20% 100%, rgba(122, 0, 255, 0.10), transparent 60%), radial-gradient(ellipse 60% 40% at 80% 100%, rgba(0, 240, 255, 0.08), transparent 60%), linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%); }
+.grid-floor { position: absolute; bottom: 0; left: 50%; width: 200%; height: 60%; transform: translateX(-50%) perspective(600px) rotateX(60deg); transform-origin: 50% 100%; background-image: linear-gradient(rgba(0, 240, 255, 0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, 0.25) 1px, transparent 1px); background-size: 60px 60px; mask-image: linear-gradient(180deg, transparent 0%, black 30%, black 100%); -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 30%, black 100%); animation: gridMove 6s linear infinite; opacity: 0.55; }
+@keyframes gridMove { from { background-position: 0 0; } to { background-position: 0 60px; } }
+.workshop-anim { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.code-stream { position: absolute; top: 0; bottom: 0; width: 150px; overflow: hidden; font-family: 'SF Mono', 'Courier New', monospace; font-size: 10px; line-height: 1.6; color: rgba(0, 240, 255, 0.4); letter-spacing: 0.08em; mask-image: linear-gradient(180deg, transparent, black 18%, black 82%, transparent); -webkit-mask-image: linear-gradient(180deg, transparent, black 18%, black 82%, transparent); }
+.code-stream.code-left { left: 0; padding-left: 12px; }
+.code-stream.code-right { right: 0; padding-right: 12px; text-align: right; }
+.code-stream .code-track { display: flex; flex-direction: column; gap: 14px; padding: 1rem 0; animation: code-scroll 32s linear infinite; }
+.code-stream.code-right .code-track { animation-duration: 40s; animation-direction: reverse; }
+.code-stream span { white-space: nowrap; opacity: 0.85; }
+.code-stream span.hot { color: var(--accent); opacity: 1; text-shadow: 0 0 8px var(--accent); }
+@keyframes code-scroll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@media (max-width: 720px) { .code-stream { display: none; } }
+.printer-scene { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 1200px; max-width: 95%; height: 800px; max-height: 90%; opacity: 0.55; }
+.printer-scene .gantry { animation: gantry-z 16s ease-in-out infinite; }
+@keyframes gantry-z { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-110px); } }
+.printer-scene .printhead { animation: printhead-x 4.5s ease-in-out infinite; }
+@keyframes printhead-x { 0% { transform: translateX(340px); } 50% { transform: translateX(860px); } 100% { transform: translateX(340px); } }
+.printer-scene .nozzle-glow { animation: nozzle-pulse 1.2s ease-in-out infinite; transform-origin: center; }
+@keyframes nozzle-pulse { 0%, 100% { opacity: 0.9; r: 7; } 50% { opacity: 0.4; r: 11; } }
+.printer-scene .layer { transform-origin: center; opacity: 0; animation: layer-grow 12s ease-in-out infinite; }
+.printer-scene .l1 { animation-delay: 0s; } .printer-scene .l2 { animation-delay: 1.8s; }
+.printer-scene .l3 { animation-delay: 3.6s; } .printer-scene .l4 { animation-delay: 5.4s; }
+.printer-scene .l5 { animation-delay: 7.2s; } .printer-scene .l6 { animation-delay: 9s; }
+@keyframes layer-grow { 0%, 5% { opacity: 0; transform: scaleX(0); } 20%, 100% { opacity: 0.75; transform: scaleX(1); } }
+.wireframe { position: absolute; bottom: 12%; right: 6%; width: 200px; height: 200px; opacity: 0.35; }
+.wireframe .rotor { transform-origin: 100px 100px; animation: rotor-spin 25s linear infinite; }
+@keyframes rotor-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.wireframe .rotor2 { transform-origin: 100px 100px; animation: rotor-spin 35s linear infinite reverse; }
+@media (max-width: 720px) { .wireframe { width: 110px; height: 110px; bottom: 8%; right: 4%; } .printer-scene { opacity: 0.35; } }
+.gauge { position: absolute; top: 18%; left: 6%; width: 90px; height: 90px; opacity: 0.5; }
+.gauge .ring { animation: ring-spin 8s linear infinite; transform-origin: 45px 45px; }
+@keyframes ring-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@media (max-width: 720px) { .gauge { width: 60px; height: 60px; top: 14%; } }
+.particles { position: absolute; inset: 0; overflow: hidden; z-index: 2; }
+.particles span { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 6px var(--accent); opacity: 0; animation: float 14s linear infinite; }
+@keyframes float { 0% { transform: translateY(20px); opacity: 0; } 10% { opacity: 0.8; } 90% { opacity: 0.8; } 100% { transform: translateY(-100vh); opacity: 0; } }
+.hero-bg .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 100% 70% at 50% 50%, transparent, rgba(4, 8, 16, 0.65) 80%), linear-gradient(180deg, rgba(4, 8, 16, 0.4) 0%, transparent 30%, transparent 70%, var(--bg) 100%); }
+.hero-content { position: relative; z-index: 5; max-width: 820px; }
+.badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.9rem; border: 1px solid var(--line-bright); border-radius: 100px; background: rgba(0, 240, 255, 0.05); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 2rem; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.8); } }
+.logo-wrap { margin-bottom: 2rem; display: flex; justify-content: center; }
+.logo-wrap svg { width: 120px; height: 120px; display: block; filter: drop-shadow(0 0 40px rgba(0, 240, 255, 0.4)); }
+.logo-wrap svg .top-layer { animation: layerGlow 3s ease-in-out infinite; }
+@keyframes layerGlow { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.3); } }
+.logo-wrap svg .frag { animation: frag-drift 4s ease-in-out infinite; }
+.logo-wrap svg .frag-2 { animation-delay: -1.3s; }
+.logo-wrap svg .frag-3 { animation-delay: -2.6s; }
+@keyframes frag-drift { 0%, 100% { transform: translateY(0); opacity: 0.9; } 50% { transform: translateY(-3px); opacity: 0.4; } }
+.wordmark { font-size: clamp(2.4rem, 8vw, 5.5rem); font-weight: 200; letter-spacing: 0.18em; margin-bottom: 1.25rem; text-transform: uppercase; background: linear-gradient(180deg, #ffffff 0%, #a8b2c0 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; }
+.wordmark .amp { color: var(--accent); -webkit-text-fill-color: var(--accent); font-weight: 300; text-shadow: 0 0 30px rgba(0, 240, 255, 0.6); }
+.tagline { color: var(--muted); font-size: 0.85rem; letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 2rem; }
+.tagline .sep { color: var(--accent); margin: 0 0.6rem; }
+.pitch { max-width: 620px; margin: 0 auto 2.75rem; color: var(--text); font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.7; opacity: 0.85; }
+.cta-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.cta { display: inline-flex; align-items: center; gap: 0.7rem; padding: 1rem 2.25rem; background: var(--accent); color: var(--bg); border: 1px solid var(--accent); font-size: 0.78rem; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 500; transition: all 0.3s ease; cursor: pointer; font-family: inherit; box-shadow: 0 0 30px rgba(0, 240, 255, 0.3); }
+.cta:hover { box-shadow: 0 0 50px rgba(0, 240, 255, 0.6); transform: translateY(-2px); }
+.cta.ghost { background: transparent; color: var(--accent); box-shadow: none; }
+.cta.ghost:hover { background: rgba(0, 240, 255, 0.08); transform: translateY(-2px); box-shadow: var(--glow); }
+.cta svg { width: 14px; height: 14px; transition: transform 0.25s; }
+.cta:hover svg { transform: translateX(4px); }
+.scroll-hint { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); color: var(--muted); font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; z-index: 5; }
+.scroll-hint .line { width: 1px; height: 36px; background: linear-gradient(180deg, var(--accent), transparent); animation: scroll-pulse 2s ease-in-out infinite; }
+@keyframes scroll-pulse { 0%, 100% { opacity: 0.3; transform: scaleY(0.6); transform-origin: top; } 50% { opacity: 1; transform: scaleY(1); } }
+.marquee { position: relative; overflow: hidden; padding: 1.5rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-2); z-index: 3; }
+.marquee-track { display: flex; gap: 3rem; width: max-content; animation: marquee 35s linear infinite; }
+.marquee-item { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--muted); font-size: 0.85rem; letter-spacing: 0.25em; text-transform: uppercase; white-space: nowrap; }
+.marquee-item .pip { color: var(--accent); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+@media (max-width: 720px) { .services-grid { grid-template-columns: 1fr; } }
+.service-card { background: linear-gradient(180deg, var(--card), transparent); border: 1px solid var(--line); padding: 2.75rem 2.25rem; position: relative; transition: all 0.4s ease; overflow: hidden; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); transform: scaleX(0); transition: transform 0.5s ease; }
+.service-card::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at var(--cx, 50%) var(--cy, 50%), rgba(0, 240, 255, 0.08), transparent 50%); opacity: 0; transition: opacity 0.4s; pointer-events: none; }
+.service-card:hover { border-color: var(--line-bright); transform: translateY(-4px); }
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover::after { opacity: 1; }
+.service-card .icon-wrap { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border: 1px solid var(--line-bright); background: rgba(0, 240, 255, 0.04); margin-bottom: 1.75rem; color: var(--accent); position: relative; }
+.service-card .icon-wrap::before, .service-card .icon-wrap::after { content: ''; position: absolute; width: 6px; height: 6px; border: 1px solid var(--accent); }
+.service-card .icon-wrap::before { top: -3px; left: -3px; border-right: none; border-bottom: none; }
+.service-card .icon-wrap::after { bottom: -3px; right: -3px; border-left: none; border-top: none; }
+.service-card .icon { width: 30px; height: 30px; }
+.service-card h3 { font-size: 1.35rem; font-weight: 300; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.85rem; }
+.service-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem; }
+.service-card .features { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.service-card .features li { display: flex; align-items: center; gap: 0.6rem; color: var(--text); font-size: 0.85rem; opacity: 0.85; }
+.service-card .features li::before { content: ''; width: 4px; height: 4px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 6px var(--accent); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 5rem 0 0; }
+@media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+.stat { padding: 2rem 1.5rem; background: var(--bg); text-align: center; }
+.stat .num { font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 200; color: var(--accent); letter-spacing: 0.02em; line-height: 1; margin-bottom: 0.5rem; }
+.stat .label { color: var(--muted); font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; }
+.process { background: var(--bg-2); max-width: none; padding-left: 2rem; padding-right: 2rem; }
+.process-inner { max-width: 1200px; margin: 0 auto; }
+.process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; position: relative; }
+@media (max-width: 900px) { .process-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .process-grid { grid-template-columns: 1fr; } }
+.process-step { position: relative; padding: 1.75rem 0; }
+.process-step .step-num { font-size: 0.7rem; letter-spacing: 0.3em; color: var(--accent); margin-bottom: 1rem; }
+.process-step h4 { font-size: 1.1rem; font-weight: 300; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.6rem; }
+.process-step p { color: var(--muted); font-size: 0.88rem; line-height: 1.65; }
+.process-step::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--line); }
+.process-step::after { content: ''; position: absolute; top: 0; left: 0; width: 30%; height: 1px; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+@media (max-width: 720px) { .work-grid { grid-template-columns: 1fr; } }
+.work-card { background: var(--bg-2); border: 1px solid var(--line); aspect-ratio: 4/3; display: flex; flex-direction: column; justify-content: space-between; padding: 1.75rem; position: relative; overflow: hidden; transition: all 0.4s ease; cursor: pointer; }
+.work-card:hover { border-color: var(--line-bright); transform: translateY(-4px); box-shadow: 0 20px 60px -20px rgba(0, 240, 255, 0.25); }
+.work-card .pattern { position: absolute; inset: 0; opacity: 0.6; pointer-events: none; transition: opacity 0.4s, transform 0.6s ease; }
+.work-card:hover .pattern { opacity: 0.9; transform: scale(1.05); }
+.work-card .meta { display: flex; justify-content: space-between; align-items: flex-end; position: relative; z-index: 1; }
+.work-card .name { font-size: 1.15rem; font-weight: 300; letter-spacing: 0.08em; text-transform: uppercase; }
+.work-card .tag { font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--line-bright); background: rgba(0, 240, 255, 0.05); padding: 0.3rem 0.65rem; backdrop-filter: blur(4px); }
+.work-card .num { position: relative; z-index: 1; color: var(--muted); font-size: 0.7rem; letter-spacing: 0.3em; }
+.work-card .arrow { position: absolute; top: 1.5rem; right: 1.5rem; width: 28px; height: 28px; color: var(--accent); opacity: 0; transform: translate(-6px, 6px); transition: all 0.35s ease; z-index: 2; }
+.work-card:hover .arrow { opacity: 1; transform: translate(0, 0); }
+.cta-banner { margin-top: 5rem; padding: 4rem 2rem; text-align: center; border: 1px solid var(--line-bright); background: radial-gradient(ellipse at center, rgba(0, 240, 255, 0.08), transparent 70%), var(--bg-2); position: relative; overflow: hidden; }
+.cta-banner::before, .cta-banner::after { content: ''; position: absolute; width: 200px; height: 200px; border-radius: 50%; filter: blur(80px); opacity: 0.4; }
+.cta-banner::before { background: var(--accent); top: -50px; left: -50px; }
+.cta-banner::after { background: var(--accent-2); bottom: -50px; right: -50px; }
+.cta-banner > * { position: relative; z-index: 1; }
+.cta-banner h3 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 200; letter-spacing: 0.04em; margin-bottom: 0.75rem; }
+.cta-banner p { color: var(--muted); margin-bottom: 2rem; }
+.contact-wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3.5rem; align-items: start; }
+@media (max-width: 720px) { .contact-wrap { grid-template-columns: 1fr; gap: 2rem; } }
+.contact-info p { color: var(--muted); margin-bottom: 2rem; line-height: 1.7; font-size: 0.95rem; }
+.contact-info .email-link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.05rem; letter-spacing: 0.04em; border-bottom: 1px solid var(--accent); padding-bottom: 0.3rem; color: var(--text); margin-bottom: 2rem; }
+.contact-info .email-link:hover { color: var(--accent); }
+.contact-info .location { display: flex; align-items: center; gap: 0.6rem; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.contact-info .location svg { width: 14px; height: 14px; color: var(--accent); }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding: 2.25rem; background: var(--card); border: 1px solid var(--line); backdrop-filter: blur(8px); }
+.field { display: flex; flex-direction: column; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 0.65rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
+input, select, textarea { width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--line); color: var(--text); padding: 0.55rem 0; font-size: 0.95rem; font-family: inherit; font-weight: 300; transition: border-color 0.2s; }
+input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--accent); }
+textarea { resize: vertical; min-height: 90px; }
+select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='%2300f0ff' fill='none' stroke-width='1'/></svg>"); background-repeat: no-repeat; background-position: right 0.25rem center; padding-right: 1.5rem; }
+select option { background: var(--bg-2); color: var(--text); }
+form button { grid-column: 1 / -1; margin-top: 0.5rem; padding: 1rem 2rem; background: var(--accent); color: var(--bg); border: 1px solid var(--accent); font-size: 0.78rem; letter-spacing: 0.28em; text-transform: uppercase; cursor: pointer; font-family: inherit; font-weight: 500; transition: all 0.3s ease; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; }
+form button:hover { box-shadow: 0 0 30px rgba(0, 240, 255, 0.5); transform: translateY(-2px); }
+form button svg { width: 14px; height: 14px; }
+.form-note { grid-column: 1 / -1; font-size: 0.7rem; color: var(--muted); text-align: center; letter-spacing: 0.05em; }
+footer { border-top: 1px solid var(--line); padding: 3rem 2rem 2rem; background: var(--bg-2); position: relative; z-index: 3; }
+.footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+.footer-brand { display: flex; align-items: center; gap: 0.75rem; }
+.footer-brand svg { width: 32px; height: 32px; }
+.footer-brand .name { font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; }
+.footer-meta { color: var(--muted); font-size: 0.75rem; letter-spacing: 0.12em; }
+.footer-meta .dot { color: var(--accent); margin: 0 0.5rem; }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<nav id="nav">
+<span class="brand-mini">
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<polygon points="100,140 30,110 100,80 170,110" fill="#1a2230" stroke="#2a3548" stroke-width="1"/>
+<polygon points="100,100 48,78 100,56 152,78" fill="#243246" stroke="#34425a" stroke-width="1"/>
+<polygon points="100,68 66,54 100,40 134,54" fill="#00f0ff" stroke="#00f0ff" stroke-width="1"/>
+</svg>
+S&amp;F
+</span>
+<ul>
+<li><a href="#services">Services</a></li>
+<li><a href="#work">Work</a></li>
+<li><a href="#process">Process</a></li>
+<li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+</ul>
+</nav>
+<section class="hero">
+<div class="hero-bg">
+<video autoplay muted loop playsinline preload="auto" aria-hidden="true">
+<source src="workshop.webm" type="video/webm">
+<source src="workshop.mp4" type="video/mp4">
+</video>
+<div class="scene"></div>
+<div class="grid-floor"></div>
+<div class="workshop-anim" aria-hidden="true">
+<div class="code-stream code-left"><div class="code-track">
+<span>$ git push origin main</span><span class="hot">build: ok</span><span>npm run deploy</span><span>render(home)</span><span>fetch('/api/v2')</span><span class="hot">200 OK · 42ms</span><span>diff: +120 -8</span><span>commit -m "ship"</span><span>vercel --prod</span><span>cache: hit</span><span>response: live</span><span class="hot">▲ deployed</span>
+<span>$ git push origin main</span><span class="hot">build: ok</span><span>npm run deploy</span><span>render(home)</span><span>fetch('/api/v2')</span><span class="hot">200 OK · 42ms</span><span>diff: +120 -8</span><span>commit -m "ship"</span><span>vercel --prod</span><span>cache: hit</span><span>response: live</span><span class="hot">▲ deployed</span>
+</div></div>
+<div class="code-stream code-right"><div class="code-track">
+<span>G1 X142.3 Y87.5</span><span>M104 S215</span><span class="hot">temp: 215°C</span><span>flow: 100%</span><span>layer: 0.2mm</span><span>nozzle: 0.4mm</span><span class="hot">extrude · OK</span><span>z: 23.1mm</span><span>fan: 80%</span><span>filament: PLA</span><span>color: cyan</span><span class="hot">◆ printing</span>
+<span>G1 X142.3 Y87.5</span><span>M104 S215</span><span class="hot">temp: 215°C</span><span>flow: 100%</span><span>layer: 0.2mm</span><span>nozzle: 0.4mm</span><span class="hot">extrude · OK</span><span>z: 23.1mm</span><span>fan: 80%</span><span>filament: PLA</span><span>color: cyan</span><span class="hot">◆ printing</span>
+</div></div>
+<svg class="printer-scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="filamentGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00f0ff" stop-opacity="0.85"/><stop offset="1" stop-color="#00f0ff" stop-opacity="0.15"/></linearGradient>
+<radialGradient id="nozzleGlow"><stop offset="0" stop-color="#00f0ff" stop-opacity="1"/><stop offset="1" stop-color="#00f0ff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="340" y="650" width="520" height="4" fill="#00f0ff" opacity="0.3"/>
+<line x1="340" y1="654" x2="350" y2="664" stroke="#34425a" stroke-width="1"/>
+<line x1="860" y1="654" x2="850" y2="664" stroke="#34425a" stroke-width="1"/>
+<g class="layers">
+<rect class="layer l1" x="420" y="640" width="360" height="3" fill="url(#filamentGrad)"/>
+<rect class="layer l2" x="425" y="632" width="350" height="3" fill="url(#filamentGrad)"/>
+<rect class="layer l3" x="430" y="624" width="340" height="3" fill="url(#filamentGrad)"/>
+<rect class="layer l4" x="435" y="616" width="330" height="3" fill="url(#filamentGrad)"/>
+<rect class="layer l5" x="440" y="608" width="320" height="3" fill="url(#filamentGrad)"/>
+<rect class="layer l6" x="445" y="600" width="310" height="3" fill="url(#filamentGrad)"/>
+</g>
+<line x1="320" y1="160" x2="320" y2="660" stroke="#2a3548" stroke-width="2"/>
+<line x1="880" y1="160" x2="880" y2="660" stroke="#2a3548" stroke-width="2"/>
+<rect x="312" y="155" width="16" height="14" fill="#10182a" stroke="#34425a"/>
+<rect x="872" y="155" width="16" height="14" fill="#10182a" stroke="#34425a"/>
+<g class="gantry">
+<line x1="320" y1="220" x2="880" y2="220" stroke="#34425a" stroke-width="2"/>
+<line x1="320" y1="224" x2="880" y2="224" stroke="#1a2230" stroke-width="1"/>
+<g class="printhead">
+<rect x="-28" y="205" width="56" height="32" fill="#0a1018" stroke="#00f0ff" stroke-width="1"/>
+<rect x="-22" y="210" width="44" height="6" fill="#00f0ff" opacity="0.4"/>
+<polygon points="-10,237 10,237 0,256" fill="#1a2230" stroke="#00f0ff" stroke-width="0.8"/>
+<circle class="nozzle-glow" cx="0" cy="258" r="7" fill="url(#nozzleGlow)"/>
+<circle cx="0" cy="258" r="1.5" fill="#00f0ff"/>
+</g>
+</g>
+</svg>
+<svg class="wireframe" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<g class="rotor" stroke="#00f0ff" fill="none" stroke-width="0.6">
+<polygon points="100,40 152,70 152,130 100,160 48,130 48,70"/>
+<polygon points="100,55 138,77 138,123 100,145 62,123 62,77"/>
+<line x1="100" y1="40" x2="100" y2="160"/>
+<line x1="48" y1="70" x2="152" y2="130"/>
+<line x1="48" y1="130" x2="152" y2="70"/>
+</g>
+<g class="rotor2" stroke="#00f0ff" fill="none" stroke-width="0.4" opacity="0.5">
+<circle cx="100" cy="100" r="80"/>
+<circle cx="100" cy="100" r="65"/>
+</g>
+</svg>
+<svg class="gauge" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+<g class="ring" stroke="#00f0ff" fill="none">
+<circle cx="45" cy="45" r="38" stroke-width="0.6" stroke-dasharray="4 3" opacity="0.5"/>
+<circle cx="45" cy="45" r="30" stroke-width="0.5" stroke-dasharray="2 6" opacity="0.7"/>
+<path d="M45 7 L48 13 L42 13 Z" fill="#00f0ff"/>
+</g>
+<text x="45" y="48" text-anchor="middle" fill="#00f0ff" font-family="monospace" font-size="9" opacity="0.7">LIVE</text>
+</svg>
+</div>
+<div class="particles" aria-hidden="true">
+<span style="left:8%; animation-delay:-1s;"></span>
+<span style="left:18%; animation-delay:-4s;"></span>
+<span style="left:27%; animation-delay:-7s;"></span>
+<span style="left:36%; animation-delay:-2s;"></span>
+<span style="left:45%; animation-delay:-9s;"></span>
+<span style="left:54%; animation-delay:-5s;"></span>
+<span style="left:63%; animation-delay:-12s;"></span>
+<span style="left:72%; animation-delay:-3s;"></span>
+<span style="left:81%; animation-delay:-8s;"></span>
+<span style="left:90%; animation-delay:-6s;"></span>
+<span style="left:13%; animation-delay:-10s;"></span>
+<span style="left:68%; animation-delay:-11s;"></span>
+</div>
+<div class="vignette"></div>
+</div>
+<div class="hero-content">
+<div class="badge"><span class="dot"></span> Now accepting projects · Ontario, Canada</div>
+<div class="logo-wrap">
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Stack and form logo">
+<defs>
+<linearGradient id="layerBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2230"/><stop offset="1" stop-color="#0a1018"/></linearGradient>
+<linearGradient id="layerMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243246"/><stop offset="1" stop-color="#10182a"/></linearGradient>
+<linearGradient id="layerTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00f0ff"/><stop offset="1" stop-color="#0099aa"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g>
+<polygon points="100,140 30,110 100,80 170,110" fill="url(#layerBase)" stroke="#2a3548" stroke-width="0.8"/>
+<polygon points="30,110 30,118 100,148 100,140" fill="#06090f" stroke="#2a3548" stroke-width="0.6"/>
+<polygon points="100,140 100,148 170,118 170,110" fill="#0c121c" stroke="#2a3548" stroke-width="0.6"/>
+</g>
+<g>
+<polygon points="100,100 48,78 100,56 152,78" fill="url(#layerMid)" stroke="#34425a" stroke-width="0.8"/>
+<polygon points="48,78 48,84 100,106 100,100" fill="#080d15" stroke="#34425a" stroke-width="0.6"/>
+<polygon points="100,100 100,106 152,84 152,78" fill="#0e1626" stroke="#34425a" stroke-width="0.6"/>
+</g>
+<g class="top-layer" filter="url(#glow)">
+<polygon points="100,68 66,54 100,40 134,54" fill="url(#layerTop)" stroke="#00f0ff" stroke-width="0.8"/>
+<polygon points="66,54 66,58 100,72 100,68" fill="#005c66" stroke="#00f0ff" stroke-width="0.5" opacity="0.85"/>
+<polygon points="100,68 100,72 134,58 134,54" fill="#007a88" stroke="#00f0ff" stroke-width="0.5" opacity="0.85"/>
+</g>
+<circle class="frag" cx="155" cy="40" r="1.6" fill="#00f0ff" opacity="0.9"/>
+<circle class="frag frag-2" cx="48" cy="38" r="1.2" fill="#00f0ff" opacity="0.7"/>
+<circle class="frag frag-3" cx="168" cy="60" r="1" fill="#00f0ff" opacity="0.6"/>
+<circle cx="35" cy="55" r="0.8" fill="#00f0ff" opacity="0.5"/>
+<circle cx="140" cy="28" r="0.7" fill="#00f0ff" opacity="0.5"/>
+</svg>
+</div>
+<h1 class="wordmark">STACK<span class="amp">&amp;</span>FORM</h1>
+<p class="tagline">Websites <span class="sep">·</span> 3D Prints <span class="sep">·</span> Ontario, Canada</p>
+<p class="pitch">A studio at the intersection of code and physical product. We design and ship custom websites and produce high-resolution multi-color 3D prints — fast turnaround, premium finish, built right here in Ontario.</p>
+<div class="cta-row">
+<a href="#contact" class="cta">Get a Quote <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+<a href="#work" class="cta ghost">View Work</a>
+</div>
+</div>
+<div class="scroll-hint"><span>Scroll</span><span class="line"></span></div>
+</section>
+<div class="marquee" aria-hidden="true">
+<div class="marquee-track">
+<span class="marquee-item"><span class="pip">◇</span> Custom Websites</span>
+<span class="marquee-item"><span class="pip">◇</span> Bambu Lab AMS</span>
+<span class="marquee-item"><span class="pip">◇</span> E-commerce</span>
+<span class="marquee-item"><span class="pip">◇</span> Multi-color PLA</span>
+<span class="marquee-item"><span class="pip">◇</span> Landing Pages</span>
+<span class="marquee-item"><span class="pip">◇</span> Functional Prototypes</span>
+<span class="marquee-item"><span class="pip">◇</span> Portfolios</span>
+<span class="marquee-item"><span class="pip">◇</span> Brand Merch</span>
+<span class="marquee-item"><span class="pip">◇</span> Fast Delivery</span>
+<span class="marquee-item"><span class="pip">◇</span> Made in Ontario</span>
+<span class="marquee-item"><span class="pip">◇</span> Custom Websites</span>
+<span class="marquee-item"><span class="pip">◇</span> Bambu Lab AMS</span>
+<span class="marquee-item"><span class="pip">◇</span> E-commerce</span>
+<span class="marquee-item"><span class="pip">◇</span> Multi-color PLA</span>
+<span class="marquee-item"><span class="pip">◇</span> Landing Pages</span>
+<span class="marquee-item"><span class="pip">◇</span> Functional Prototypes</span>
+<span class="marquee-item"><span class="pip">◇</span> Portfolios</span>
+<span class="marquee-item"><span class="pip">◇</span> Brand Merch</span>
+<span class="marquee-item"><span class="pip">◇</span> Fast Delivery</span>
+<span class="marquee-item"><span class="pip">◇</span> Made in Ontario</span>
+</div>
+</div>
+<section id="services">
+<p class="eyebrow reveal">What We Do</p>
+<h2 class="reveal">Two crafts. <span class="accent">One studio.</span></h2>
+<p class="section-sub reveal">From pixel to polymer — we cover both ends of modern product creation. Pick one, or pair them together for a launch that lives online and on the shelf.</p>
+<div class="services-grid">
+<div class="service-card reveal">
+<div class="icon-wrap">
+<svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="4" y="8" width="40" height="30" rx="2"/>
+<line x1="4" y1="16" x2="44" y2="16"/>
+<circle cx="9" cy="12" r="0.8" fill="currentColor"/>
+<circle cx="13" cy="12" r="0.8" fill="currentColor"/>
+<circle cx="17" cy="12" r="0.8" fill="currentColor"/>
+<path d="M14 24 L10 28 L14 32"/>
+<path d="M34 24 L38 28 L34 32"/>
+<line x1="22" y1="32" x2="26" y2="24"/>
+</svg>
+</div>
+<h3>Website Sales</h3>
+<p>Custom sites built to convert. Designed in-house, shipped quickly, and engineered to feel premium on every device.</p>
+<ul class="features">
+<li>E-commerce stores &amp; product launches</li>
+<li>High-converting landing pages</li>
+<li>Portfolios &amp; brand sites</li>
+<li>SEO-ready · Fast · Mobile-first</li>
+</ul>
+</div>
+<div class="service-card reveal">
+<div class="icon-wrap">
+<svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="24,6 42,15 42,33 24,42 6,33 6,15"/>
+<polyline points="6,15 24,24 42,15"/>
+<line x1="24" y1="24" x2="24" y2="42"/>
+</svg>
+</div>
+<h3>3D Print Sales</h3>
+<p>Multi-color, production-grade prints via Bambu Lab AMS. From idea to object in days, not weeks.</p>
+<ul class="features">
+<li>Functional prototypes &amp; small batches</li>
+<li>Brand merch &amp; promotional objects</li>
+<li>Desk objects, mounts, custom parts</li>
+<li>PLA · PETG · Engineering filaments</li>
+</ul>
+</div>
+</div>
+<div class="stats">
+<div class="stat reveal"><div class="num">48h</div><div class="label">Quote Turnaround</div></div>
+<div class="stat reveal"><div class="num">100%</div><div class="label">Custom Built</div></div>
+<div class="stat reveal"><div class="num">16+</div><div class="label">Color Capability</div></div>
+<div class="stat reveal"><div class="num">ON</div><div class="label">Canadian Made</div></div>
+</div>
+</section>
+<section id="process" class="process">
+<div class="process-inner">
+<p class="eyebrow reveal">How It Works</p>
+<h2 class="reveal">From brief to <span class="accent">shipped</span>.</h2>
+<p class="section-sub reveal">A simple four-step workflow — no agency runaround, no surprise invoices.</p>
+<div class="process-grid">
+<div class="process-step reveal">
+<div class="step-num">01 / DISCOVER</div>
+<h4>Brief</h4>
+<p>You tell us what you need. We come back with a scope, timeline, and fixed price within 48 hours.</p>
+</div>
+<div class="process-step reveal">
+<div class="step-num">02 / DESIGN</div>
+<h4>Concept</h4>
+<p>Wireframes for sites. CAD &amp; material picks for prints. You approve before we build.</p>
+</div>
+<div class="process-step reveal">
+<div class="step-num">03 / BUILD</div>
+<h4>Production</h4>
+<p>Code shipped to staging. Prints running on the AMS. Daily progress, no black boxes.</p>
+</div>
+<div class="process-step reveal">
+<div class="step-num">04 / DELIVER</div>
+<h4>Launch</h4>
+<p>Sites go live with full handoff. Prints ship from Ontario with tracking. Done.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="work">
+<p class="eyebrow reveal">Work / Proof</p>
+<h2 class="reveal">Selected <span class="accent">output</span>.</h2>
+<p class="section-sub reveal">A snapshot of recent builds. Project pages and case studies coming as we ship.</p>
+<div class="work-grid">
+<div class="work-card reveal">
+<svg class="pattern" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+<defs><pattern id="p1" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 20 L40 20 M20 0 L20 40" stroke="#00f0ff" stroke-width="0.3" opacity="0.25"/></pattern></defs>
+<rect width="400" height="300" fill="url(#p1)"/>
+<circle cx="320" cy="80" r="60" fill="none" stroke="#00f0ff" stroke-width="0.5" opacity="0.4"/>
+<circle cx="320" cy="80" r="40" fill="none" stroke="#00f0ff" stroke-width="0.3" opacity="0.3"/>
+</svg>
+<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M9 7h8v8"/></svg>
+<span class="num">01</span>
+<div class="meta"><span class="name">Project Alpha</span><span class="tag">Website</span></div>
+</div>
+<div class="work-card reveal">
+<svg class="pattern" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+<g stroke="#00f0ff" stroke-width="0.4" fill="none" opacity="0.35">
+<polygon points="200,60 280,110 280,210 200,260 120,210 120,110"/>
+<polygon points="200,90 252,120 252,200 200,230 148,200 148,120"/>
+<polygon points="200,120 224,135 224,185 200,200 176,185 176,135"/>
+</g>
+</svg>
+<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M9 7h8v8"/></svg>
+<span class="num">02</span>
+<div class="meta"><span class="name">Hex Mount</span><span class="tag">3D Print</span></div>
+</div>
+<div class="work-card reveal">
+<svg class="pattern" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+<g stroke="#00f0ff" stroke-width="0.4" fill="none" opacity="0.32">
+<line x1="0" y1="150" x2="400" y2="150"/>
+<line x1="0" y1="100" x2="400" y2="100" opacity="0.5"/>
+<line x1="0" y1="200" x2="400" y2="200" opacity="0.5"/>
+<path d="M0 150 Q 100 100, 200 150 T 400 150" stroke-width="0.6"/>
+<path d="M0 150 Q 100 200, 200 150 T 400 150" stroke-width="0.6"/>
+</g>
+</svg>
+<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M9 7h8v8"/></svg>
+<span class="num">03</span>
+<div class="meta"><span class="name">Lumen Studio</span><span class="tag">Website</span></div>
+</div>
+<div class="work-card reveal">
+<svg class="pattern" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+<g stroke="#00f0ff" stroke-width="0.4" fill="none" opacity="0.35">
+<rect x="160" y="80" width="80" height="140" transform="rotate(15 200 150)"/>
+<rect x="170" y="90" width="60" height="120" transform="rotate(15 200 150)" opacity="0.6"/>
+<rect x="180" y="100" width="40" height="100" transform="rotate(15 200 150)" opacity="0.4"/>
+</g>
+</svg>
+<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M9 7h8v8"/></svg>
+<span class="num">04</span>
+<div class="meta"><span class="name">Tessera Desk</span><span class="tag">3D Print</span></div>
+</div>
+</div>
+<div class="cta-banner reveal">
+<h3>Got an idea? <span style="color:var(--accent);">Let's build it.</span></h3>
+<p>Sites in days. Prints in hours. Quotes in 48.</p>
+<a href="#contact" class="cta">Start a Project <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+</div>
+</section>
+<section id="contact">
+<p class="eyebrow reveal">Contact</p>
+<h2 class="reveal">Let's build <span class="accent">something</span>.</h2>
+<p class="section-sub reveal">Tell us what you need — a site, a print run, or both. We'll come back with a scope and a price within 48 hours.</p>
+<div class="contact-wrap">
+<div class="contact-info reveal">
+<p>Drop a quick brief, share a sketch, or just say hi. We reply fast and quote faster.</p>
+<a class="email-link" href="mailto:hello@stackandform.com">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+hello@stackandform.com
+</a>
+<div class="location">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s-7-7-7-13a7 7 0 0 1 14 0c0 6-7 13-7 13z"/><circle cx="12" cy="9" r="2.5"/></svg>
+Based in Ontario, Canada
+</div>
+</div>
+<form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/?submitted=true" class="reveal">
+<input type="hidden" name="form-name" value="contact">
+<p hidden><label>Don't fill this out if you're human: <input name="bot-field"></label></p>
+<div class="field"><label for="name">Name</label><input id="name" name="name" type="text" required></div>
+<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required></div>
+<div class="field full"><label for="type">Project Type</label>
+<select id="type" name="type" required>
+<option value="Website">Website</option>
+<option value="3D Print">3D Print</option>
+<option value="Both">Both — Website &amp; Print</option>
+</select>
+</div>
+<div class="field full"><label for="message">Tell us about your project</label><textarea id="message" name="message" rows="3" required placeholder="A few sentences is enough to start..."></textarea></div>
+<button type="submit">Send Inquiry <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+<p class="form-note" id="form-note">We reply within 48 hours · Powered by Netlify Forms</p>
+</form>
+<script>
+if (new URLSearchParams(location.search).get('submitted') === 'true') {
+  const f = document.querySelector('form[name="contact"]');
+  if (f) f.innerHTML = '<div style="padding:2rem;text-align:center;color:var(--accent);"><h3 style="font-weight:300;letter-spacing:0.05em;margin-bottom:0.5rem;">✓ Inquiry received</h3><p style="color:var(--muted);font-size:0.9rem;">We\'ll get back to you within 48 hours.</p></div>';
+}
+</script>
+</div>
+</section>
+<footer>
+<div class="footer-inner">
+<div class="footer-brand">
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<polygon points="100,140 30,110 100,80 170,110" fill="#1a2230" stroke="#2a3548" stroke-width="1"/>
+<polygon points="100,100 48,78 100,56 152,78" fill="#243246" stroke="#34425a" stroke-width="1"/>
+<polygon points="100,68 66,54 100,40 134,54" fill="#00f0ff" stroke="#00f0ff" stroke-width="1"/>
+</svg>
+<span class="name">Stack&amp;form inc</span>
+</div>
+<div class="footer-meta">Ontario, Canada <span class="dot">·</span> &copy; 2026 <span class="dot">·</span> All rights reserved</div>
+</div>
+</footer>
+<script>
+document.addEventListener('mousemove', (e) => {
+  document.body.style.setProperty('--mx', e.clientX + 'px');
+  document.body.style.setProperty('--my', e.clientY + 'px');
+}, { passive: true });
+document.querySelectorAll('.service-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--cx', ((e.clientX - r.left) / r.width * 100) + '%');
+    card.style.setProperty('--cy', ((e.clientY - r.top) / r.height * 100) + '%');
+  });
+});
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 40) nav.classList.add('scrolled'); else nav.classList.remove('scrolled');
+}, { passive: true });
+</script>
+</body>
+</html>
